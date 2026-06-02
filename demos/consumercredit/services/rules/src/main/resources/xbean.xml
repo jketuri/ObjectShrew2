@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns:drools="http://servicemix.apache.org/drools/1.0"
+    xmlns:util="http://www.springframework.org/schema/util">
+    <drools:endpoint xmlns:laina="http://org.consumercredit"
+        service="laina:CreditScoringService" endpoint="CreditScoringEndpoint"
+        ruleBaseResource="classpath:scoring.drl" namespaceContext="#nsContext"
+        globals="#globals" />
+    <drools:namespace-context id="nsContext">
+        <drools:namespaces>
+            <drools:namespace prefix="ca">
+                http://org.consumercredit</drools:namespace>
+        </drools:namespaces>
+    </drools:namespace-context>
+    <util:map id="globals">
+        <entry key="helper" value-ref="helper" />
+    </util:map>
+    <bean id="helper" class="org.consumercredit.common.Helper" />
+</beans>

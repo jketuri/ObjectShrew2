@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app
+    id="WebApp_ID" version="2.4"
+    xmlns="http://java.sun.com/xml/ns/j2ee" 
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+    xsi:schemaLocation="http://java.sun.com/xml/ns/j2ee
+                        http://java.sun.com/xml/ns/j2ee/web-app_2_4.xsd">
+  <servlet>
+    <servlet-name>vaadin</servlet-name>
+    <servlet-class>com.vaadin.server.VaadinServlet</servlet-class>
+    <init-param>
+      <param-name>UI</param-name>
+      <param-value>org.bing.rest.BingObjectView</param-value>
+    </init-param>
+    <init-param>
+      <param-name>widgetset</param-name>
+      <param-value>com.vaadin.v7.Vaadin7WidgetSet</param-value>
+    </init-param>
+    <init-param>
+      <param-name>org.bing.rest.BingObjectView.applicationId</param-name>
+      <param-value></param-value>
+    </init-param>
+    <init-param>
+      <param-name>org.bing.rest.BingObjectView.token</param-name>
+      <param-value></param-value>
+    </init-param>
+<!--
+    <init-param>
+      <param-name>org.vaadin.objectview.ObjectViewWebService.proxyName</param-name>
+      <param-value>localhost</param-value>
+    </init-param>
+    <init-param>
+      <param-name>org.vaadin.objectview.ObjectViewWebService.proxyPort</param-name>
+      <param-value>8000</param-value>
+    </init-param>
+-->
+    <load-on-startup>1</load-on-startup>
+  </servlet>
+  <servlet>
+    <servlet-name>AxisServlet</servlet-name>
+    <display-name>Apache-Axis Servlet</display-name>
+    <servlet-class>org.apache.axis2.transport.http.AxisServlet</servlet-class>
+    <load-on-startup>2</load-on-startup>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>vaadin</servlet-name>
+    <url-pattern>/*</url-pattern>
+  </servlet-mapping>
+  <servlet-mapping>
+    <servlet-name>vaadin</servlet-name>
+    <url-pattern>/VAADIN/*</url-pattern>
+  </servlet-mapping>
+  <session-config>
+    <session-timeout>30</session-timeout>
+  </session-config>
+  <!--
+      <context-param>
+        <param-name>productionMode</param-name>
+        <param-value>true</param-value>
+        <description>Vaadin production mode</description>
+      </context-param>
+      -->
+</web-app>

@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="ObjectView" default="jar" basedir=".">
+  <tstamp>
+    <format property="version" pattern="yyyy.MM.dd"/>
+  </tstamp>
+  <property environment="env"/>
+  <property name="name" value="objectview"/>
+  <property name="src.dir" value="src"/>
+  <property name="lib.dir" value="lib"/>
+  <property name="build.dir" value="build"/>
+  <property name="deploy.dir" value="deploy"/>
+  <property name="compile.lib.dir" value="compile/lib"/>
+  <condition property="home" value="${env.HOME}" else="${env.USERPROFILE}">
+    <isset property="env.HOME" />
+  </condition>
+  <condition property="web.home" value="${env.WEB_HOME}" else="${home}/KeppiProxy/webapps">
+    <isset property="env.WEB_HOME" />
+  </condition>
+  <condition property="excludes_vaadin" value="INCLUDE_VAADIN-" else="vaadin-">
+    <isset property="vaadin"/>
+  </condition>
+  <available file="vaadin/lib" type="dir" property="vaadin.available" />
+  <property name="jarfile" value="${build.dir}/lib/${name}.jar"/>
+  <property name="warfile" value="${deploy.dir}/${name}.war"/>
+  <path id="local.class.path">
+    <fileset dir="${lib.dir}">
+      <include name="*.jar"/>
+    </fileset>
+    <fileset dir="${compile.lib.dir}">
+      <include name="*.jar"/>
+    </fileset>
+  </path>
+  <target name="vaadin" if="vaadin.available">
+    <copy todir="lib">
+      <fileset dir="vaadin/lib">
+        <include name="*.jar"/>
+      </fileset>
+      <fileset dir="vaadin">
+        <exclude name="vaadin-client-?.?.?.jar"/>
+        <exclude name="vaadin-client-compiler-?.?.?.jar"/>
+        <exclude name="vaadin-compatibility-client-?.?.?.jar"/>
+        <include name="*.jar"/>
+      </fileset>
+    </copy>
+    <copy todir="compile/lib">
+      <fileset dir="vaadin">
+        <include name="vaadin-client-?.?.?.jar"/>
+        <include name="vaadin-client-compiler-?.?.?.jar"/>
+        <include name="vaadin-compatibility-client-?.?.?.jar"/>
+      </fileset>
+    </copy>
+  </target>
+  <target name="clean">
+    <delete dir="${build.dir}"/>
+    <delete dir="${deploy.dir}"/>
+  </target>
+  <target name="clean-all" depends="clean">
+    <ant antfile="demos/amazon/build.xml" target="clean" inheritAll="false" />
+    <ant antfile="demos/bing/build.xml" target="clean" inheritAll="false" />
+    <ant antfile="demos/bingmaps/build.xml" target="clean" inheritAll="false" />
+    <ant antfile="demos/hospitality/build.xml" target="clean" inheritAll="false" />
+    <ant antfile="demos/volunteer/build.xml" target="clean" inheritAll="false" />
+  </target>
+  <target name="prepare" depends="vaadin">
+    <mkdir dir="${build.dir}/classes"/>
+    <mkdir dir="${build.dir}/lib"/>
+    <mkdir dir="${build.dir}/webapp/WEB-INF/lib"/>
+    <mkdir dir="${deploy.dir}"/>
+  </target>
+  <target name="prepare-docs" depends="prepare">
+    <mkdir dir="${build.dir}/docs/api"/>
+  </target>
+  <target name="classes" depends="prepare">
+    <javac debug="on" deprecation="on" destdir="${build.dir}/classes" srcdir="${src.dir}" compiler="javac1.8" target="1.8" source="1.8" encoding="UTF-8" includeantruntime="false">
+      <classpath refid="local.class.path"/>
+      <compilerarg value="-Xlint"/>
+    </javac>
+  </target>
+  <target name="jar" depends="classes">
+    <manifest file="MANIFEST.MF">
+      <attribute name="Vaadin-Package-Version" value="1"/>
+      <attribute name="Vaadin-License-Title" value="Apache License 2.0"/>
+      <attribute name="Implementation-Title" value="ObjectView"/>
+      <attribute name="Implementation-Vendor" value="Joonas Keturi"/>
+      <attribute name="Implementation-Version" value="${version}"/>
+    </manifest>
+    <jar jarfile="${jarfile}" manifest="MANIFEST.MF">
+      <fileset dir="${build.dir}/classes"/>
+      <fileset dir="${src.dir}">
+        <include name="**/*.properties"/>
+        <include name="**/*.xsd"/>
+        <include name="**/*.dtd"/>
+      </fileset>
+    </jar>
+  </target>
+  <target name="war" depends="jar">
+    <copy file="${jarfile}" todir="${build.dir}/webapp/WEB-INF/lib"/>
+    <copy todir="${build.dir}/webapp/WEB-INF/lib">
+      <fileset dir="${lib.dir}">
+        <include name="*.jar"/>
+      </fileset>
+    </copy>
+    <copy todir="${build.dir}/webapp/WEB-INF">
+      <fileset dir="webapp/objectview/WEB-INF"/>
+    </copy>
+    <jar jarfile="${warfile}">
+      <fileset dir="${build.dir}/webapp"/>
+    </jar>
+  </target>
+  <target name="deploy" depends="war">
+    <copy file="${warfile}" todir="${web.home}"/>
+  </target>
+  <target name="deploy-all" depends="deploy">
+    <ant antfile="demos/amazon/build.xml" target="deploy" inheritAll="false" />
+    <ant antfile="demos/bing/build.xml" target="deploy" inheritAll="false" />
+    <ant antfile="demos/bingmaps/build.xml" target="deploy" inheritAll="false" />
+    <ant antfile="demos/hospitality/build.xml" target="deploy" inheritAll="false" />
+    <ant antfile="demos/volunteer/build.xml" target="deploy" inheritAll="false" />
+  </target>
+  <target name="docs" depends="prepare-docs">
+    <javadoc sourcepath="${src.dir}"
+             classpathref="local.class.path"
+             destdir="${build.dir}/docs/api"/>
+  </target>
+  <target name="all" depends="war,docs"/>
+  <target name="addon" depends="clean-all,jar,docs">
+    <manifest file="MANIFEST.MF">
+      <attribute name="Vaadin-Package-Version" value="1"/>
+      <attribute name="Vaadin-License-Title" value="Apache License 2.0"/>
+      <attribute name="Implementation-Title" value="ObjectView"/>
+      <attribute name="Implementation-Vendor" value="Joonas Keturi"/>
+      <attribute name="Implementation-Version" value="${version}"/>
+      <attribute name="Vaadin-Addon" value="objectview-${version}/objectview-${version}.jar"/>
+      <attribute name="Vaadin-Dependency" value="objectview-${version}/lib/activation-1.1.jar,objectview-${version}/lib/ant-1.6.5.jar,objectview-${version}/lib/ant-launcher-1.6.5.jar,objectview-${version}/lib/antlr-2.7.7.jar,objectview-${version}/lib/apache-mime4j-core-0.7.2.jar,objectview-${version}/lib/appengine-api-1.0-sdk-1.7.7.jar,objectview-${version}/lib/asm-5.0.3.jar,objectview-${version}/lib/asm-commons-5.0.3.jar,objectview-${version}/lib/asm-tree-5.0.3.jar,objectview-${version}/lib/asm-util-5.0.3.jar,objectview-${version}/lib/atmosphere-runtime-2.4.5.vaadin1.jar,objectview-${version}/lib/axiom-api-1.2.19.jar,objectview-${version}/lib/axiom-dom-1.2.19.jar,objectview-${version}/lib/axiom-impl-1.2.19.jar,objectview-${version}/lib/axiom-jaxb-1.2.19.jar,objectview-${version}/lib/axis2-adb-1.7.3.jar,objectview-${version}/lib/axis2-adb-codegen-1.7.3.jar,objectview-${version}/lib/axis2-ant-plugin-1.7.3.jar,objectview-${version}/lib/axis2-clustering-1.7.3.jar,objectview-${version}/lib/axis2-codegen-1.7.3.jar,objectview-${version}/lib/axis2-corba-1.7.3.jar,objectview-${version}/lib/axis2-fastinfoset-1.7.3.jar,objectview-${version}/lib/axis2-java2wsdl-1.7.3.jar,objectview-${version}/lib/axis2-jaxbri-1.7.3.jar,objectview-${version}/lib/axis2-jaxws-1.7.3.jar,objectview-${version}/lib/axis2-jibx-1.7.3.jar,objectview-${version}/lib/axis2-json-1.7.3.jar,objectview-${version}/lib/axis2-kernel-1.7.3.jar,objectview-${version}/lib/axis2-metadata-1.7.3.jar,objectview-${version}/lib/axis2-mtompolicy-1.7.3.jar,objectview-${version}/lib/axis2-saaj-1.7.3.jar,objectview-${version}/lib/axis2-soapmonitor-servlet-1.7.3.jar,objectview-${version}/lib/axis2-spring-1.7.3.jar,objectview-${version}/lib/axis2-transport-base-1.7.3.jar,objectview-${version}/lib/axis2-transport-http-1.7.3.jar,objectview-${version}/lib/axis2-transport-jms-1.7.3.jar,objectview-${version}/lib/axis2-transport-local-1.7.3.jar,objectview-${version}/lib/axis2-transport-mail-1.7.3.jar,objectview-${version}/lib/axis2-transport-tcp-1.7.3.jar,objectview-${version}/lib/axis2-transport-udp-1.7.3.jar,objectview-${version}/lib/axis2-transport-xmpp-1.7.3.jar,objectview-${version}/lib/axis2-xmlbeans-1.7.3.jar,objectview-${version}/lib/bcel-findbugs-6.0.jar,objectview-${version}/lib/bcprov-jdk15on-1.49.jar,objectview-${version}/lib/cglib-nodep-2.2.jar,objectview-${version}/lib/collection-0.7.jar,objectview-${version}/lib/colt-1.2.0.jar,objectview-${version}/lib/commons-cli-1.4.jar,objectview-${version}/lib/commons-codec-1.11.jar,objectview-${version}/lib/commons-collections-3.2.2.jar,objectview-${version}/lib/commons-csv-1.5.jar,objectview-${version}/lib/commons-fileupload-1.3.1.jar,objectview-${version}/lib/commons-httpclient-3.1.jar,objectview-${version}/lib/commons-io-2.6.jar,objectview-${version}/lib/commons-lang-2.1.jar,objectview-${version}/lib/commons-lang3-3.4.jar,objectview-${version}/lib/commons-logging-1.2.jar,objectview-${version}/lib/cssparser-0.9.18.jar,objectview-${version}/lib/custom-jettison-1.3.8-SNAPSHOT.jar,objectview-${version}/lib/easymock-3.0.jar,objectview-${version}/lib/eclipse-rdf4j-2.2.4-onejar.jar,objectview-${version}/lib/esapi-2.0GA.jar,objectview-${version}/lib/flute-1.3.0.gg2.jar,objectview-${version}/lib/gentyref-1.2.0.jar,objectview-${version}/lib/geronimo-annotation_1.0_spec-1.1.jar,objectview-${version}/lib/geronimo-jaxws_2.2_spec-1.0.jar,objectview-${version}/lib/geronimo-jta_1.1_spec-1.1.jar,objectview-${version}/lib/geronimo-saaj_1.3_spec-1.0.1.jar,objectview-${version}/lib/geronimo-stax-api_1.0_spec-1.0.1.jar,objectview-${version}/lib/geronimo-ws-metadata_2.0_spec-1.1.2.jar,objectview-${version}/lib/gson-2.6.2.jar,objectview-${version}/lib/guava-16.0.1.vaadin1.jar,objectview-${version}/lib/gwt-dev-2.8.0.jar,objectview-${version}/lib/gwt-elemental-2.8.0.jar,objectview-${version}/lib/gwt-user-2.8.0.jar,objectview-${version}/lib/hamcrest-core-1.3.jar,objectview-${version}/lib/htmlunit-2.19.jar,objectview-${version}/lib/htmlunit-core-js-2.17.jar,objectview-${version}/lib/httpclient-4.5.3.jar,objectview-${version}/lib/httpclient-cache-4.5.3.jar,objectview-${version}/lib/httpcore-4.4.6.jar,objectview-${version}/lib/httpmime-4.5.1.jar,objectview-${version}/lib/icu4j-50.1.1.jar,objectview-${version}/lib/jackson-annotations-2.9.0.jar,objectview-${version}/lib/jackson-core-2.9.0.jar,objectview-${version}/lib/jackson-databind-2.9.0.jar,objectview-${version}/lib/jalopy-1.5rc3.jar,objectview-${version}/lib/jaxb-api-2.2.6.jar,objectview-${version}/lib/jaxb-impl-2.2.6.jar,objectview-${version}/lib/jaxb-xjc-2.2.6.jar,objectview-${version}/lib/jaxen-1.1.6.jar,objectview-${version}/lib/jaxws-tools-2.2.6.jar,objectview-${version}/lib/jcl-over-slf4j-1.7.25.jar,objectview-${version}/lib/jena-arq-3.6.0.jar,objectview-${version}/lib/jena-base-3.6.0.jar,objectview-${version}/lib/jena-cmds-3.6.0.jar,objectview-${version}/lib/jena-core-3.6.0.jar,objectview-${version}/lib/jena-dboe-base-3.6.0.jar,objectview-${version}/lib/jena-dboe-index-3.6.0.jar,objectview-${version}/lib/jena-dboe-trans-data-3.6.0.jar,objectview-${version}/lib/jena-dboe-transaction-3.6.0.jar,objectview-${version}/lib/jena-iri-3.6.0.jar,objectview-${version}/lib/jena-rdfconnection-3.6.0.jar,objectview-${version}/lib/jena-shaded-guava-3.6.0.jar,objectview-${version}/lib/jena-tdb-3.6.0.jar,objectview-${version}/lib/jena-tdb2-3.6.0.jar,objectview-${version}/lib/jibx-bind-1.2.jar,objectview-${version}/lib/jibx-run-1.2.jar,objectview-${version}/lib/joda-time-1.6.2.jar,objectview-${version}/lib/js-1.7R2.jar,objectview-${version}/lib/jsonld-java-0.11.1.jar,objectview-${version}/lib/jsoup-1.8.3.jar,objectview-${version}/lib/jsr311-api-1.1.1.jar,objectview-${version}/lib/juli-6.0.16.jar,objectview-${version}/lib/junit-4.11.jar,objectview-${version}/lib/libthrift-0.10.0.jar,objectview-${version}/lib/log4j-1.2.17.jar,objectview-${version}/lib/mail-1.4.jar,objectview-${version}/lib/mex-1.7.3-impl.jar,objectview-${version}/lib/neethi-3.0.3.jar,objectview-${version}/lib/nekohtml-1.9.22.jar,objectview-${version}/lib/objenesis-1.2.jar,objectview-${version}/lib/opensaml-2.5.1-1.jar,objectview-${version}/lib/openws-1.4.2-1.jar,objectview-${version}/lib/rampart-core-1.7.0.jar,objectview-${version}/lib/rampart-policy-1.7.0.jar,objectview-${version}/lib/rampart-trust-1.7.0.jar,objectview-${version}/lib/sac-1.3.jar,objectview-${version}/lib/serializer-2.7.2.jar,objectview-${version}/lib/slf4j-api-1.7.25.jar,objectview-${version}/lib/slf4j-log4j12-1.7.25.jar,objectview-${version}/lib/stax2-api-3.1.1.jar,objectview-${version}/lib/streamhtmlparser-jsilver-0.0.10.vaadin1.jar,objectview-${version}/lib/swing-worker-1.1.jar,objectview-${version}/lib/tapestry-4.0.2.jar,objectview-${version}/lib/tribes-6.0.16.jar,objectview-${version}/lib/vaadin-client-8.0.0.jar,objectview-${version}/lib/vaadin-client-compiled-8.0.0.jar,objectview-${version}/lib/vaadin-client-compiler-deps-1.2.0.jar,objectview-${version}/lib/vaadin-compatibility-client-compiled-8.0.0.jar,objectview-${version}/lib/vaadin-compatibility-server-8.0.0.jar,objectview-${version}/lib/vaadin-compatibility-shared-8.0.0.jar,objectview-${version}/lib/vaadin-compatibility-themes-8.0.0.jar,objectview-${version}/lib/vaadin-push-8.0.0.jar,objectview-${version}/lib/vaadin-sass-compiler-0.9.13.jar,objectview-${version}/lib/vaadin-server-8.0.0.jar,objectview-${version}/lib/vaadin-shared-8.0.0.jar,objectview-${version}/lib/vaadin-slf4j-jdk14-1.6.1.jar,objectview-${version}/lib/vaadin-themes-8.0.0.jar,objectview-${version}/lib/validation-api-1.0.0.GA.jar,objectview-${version}/lib/velocity-1.5.jar,objectview-${version}/lib/woden-core-1.0M10.jar,objectview-${version}/lib/woodstox-core-asl-4.2.0.jar,objectview-${version}/lib/wsdl4j-1.6.2.jar,objectview-${version}/lib/wss4j-1.6.16.jar,objectview-${version}/lib/xalan-2.7.2.jar,objectview-${version}/lib/xercesImpl-2.11.0.jar,objectview-${version}/lib/xml-apis-1.4.01.jar,objectview-${version}/lib/xml-resolver-1.2.jar,objectview-${version}/lib/xmlbeans-2.5.0.jar,objectview-${version}/lib/xmlschema-core-2.2.1.jar,objectview-${version}/lib/xmlsec-1.5.7.jar,objectview-${version}/lib/xmltooling-1.3.2-1.jar,objectview-${version}/lib/yuicompressor-2.4.8.jar"/>
+    </manifest>
+    <zip destfile="${build.dir}/objectview-${version}.zip" whenempty="fail">
+      <zipfileset dir="." includes="MANIFEST.MF" fullpath="META-INF/MANIFEST.MF"/>
+      <zipfileset dir="." includes="README.txt" fullpath="objectview-${version}/readme.txt"/>
+      <zipfileset dir="." includes="copyright.txt" fullpath="objectview-${version}/copyright.txt"/>
+      <zipfileset dir="." includes="LICENSE-2.0.txt" fullpath="objectview-${version}/LICENSE-2.0.txt"/>
+      <zipfileset dir="." includes="${jarfile}" fullpath="objectview-${version}/objectview-${version}.jar"/>
+      <zipfileset dir="lib" prefix="objectview-${version}/lib" excludes="${excludes_vaadin}*.jar"/>
+      <zipfileset dir="." includes="compile/lib/servlet-api.jar" fullpath="objectview-${version}/compile/lib/servlet-api.jar"/>
+      <zipfileset dir="." includes="build.xml" fullpath="objectview-${version}/build.xml"/>
+      <zipfileset dir="${src.dir}" prefix="objectview-${version}/src"/>
+      <zipfileset dir="demos" prefix="objectview-${version}/demos" excludes="consumercredit/**"/>
+      <zipfileset dir="webapp" prefix="objectview-${version}/webapp"/>
+      <zipfileset dir="${build.dir}/docs/api" prefix="objectview-${version}/docs/api"/>
+    </zip>
+  </target>
+</project>

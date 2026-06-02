@@ -1,0 +1,143 @@
+
+1. Eclipse-IDE
+
+Load "Eclipse IDE for Java EE Developers"
+from http://www.eclipse.org/downloads/
+You must use Java version 1.5 for Eclipse to run in Mac OSX.
+Run Eclipse.
+
+Select from menu "Window" item "Preferences". 
+
+Select from location General->Editors->Text Editors checkbox "Insert
+spaces for tabs" and check that "Displayed tab width" is 4.
+
+Make from location Java->Code Style->Formatter new profile and edit it
+from tab "Indentation", select "Tab policy" to "Spaces only" and check
+that "Indentation size" is 4 and "Tab size" is 4.
+
+Select from location XML->XML Files->Editor "Indent using spaces" and
+set "Indentation size" to 4.
+
+Also if you prefer fake Emacs-like key-bindings select from location
+General->Keys "Scheme" to "Emacs".
+
+2. Maven-plugin for Eclipse
+
+Load "Maven Integration for Eclipse" plugin from
+http://m2eclipse.sonatype.org/
+using update site in
+http://m2eclipse.sonatype.org/sites/m2e/
+You need "Maven Integration"-packages.
+
+Run install.sh in scripts-directory, which
+installs ejb-related jar-files to maven repository.
+
+3. BPEL-plugin for Eclipse
+
+Load "BPEL Designer project" plugin from
+http://www.eclipse.org/bpel/downloads.php
+You must not use update site.
+Plugin must be compiled from sources using directions in
+http://www.eclipse.org/bpel/install.php
+Don't load any dependencies separately,
+just compile plugin from sources.
+Checkout all directories under org.eclipse.bpel/plugins
+except org.eclipse.bpel.compare.ui
+Select directories separately, otherwise
+they will be not compiled.
+Choose Project clean all and build all packages. 
+If you are using JDK 1.6 in Windows or Linux,
+you must choose from menu "Eclipse" item "Preferences"
+and from location "Java -> Compiler ->Errors/Warnings"
+item "Deprecated and restricted API" set
+"Forbidden reference (access rules)" to "Warning".
+
+Select from menu "File" item "Export" and
+"Plug-in Development" with "Deployable plug-ins and fragments"
+Copy exported plugin files from selected directory to "eclipse/plugins".
+Alternatively you can choose from menu "Run" item "Run configurations"
+and make new Run Configuration for Eclipse Application. When you
+launch new instance, you can see also compiled plugins.
+
+4. Apache ODE
+
+Load "Apache ODE" from
+http://ode.apache.org/getting-ode.html
+Load "JBI Distribution" version 1.2.
+
+5. Apache Geronimo
+
+Load "Apache Geronimo" from
+http://www.nic.funet.fi/pub/mirrors/apache.org/geronimo/2.1.3/geronimo-jetty6-javaee5-2.1.3-bin.tar.gz
+This is not used yet in experiment.
+
+6. Apache ServiceMix and Apache ODE
+
+Load "ServiceMix" from
+http://servicemix.apache.org/download.html
+Extract ServiceMix and Apache ODE packages.
+Go to directory apache-ode-jbi-1.2.
+Make working directory and extract there
+file ode-jbi-1.2.zip. This is plugin for ServiceMix.
+Edit in ode-jbi.properties property settings:
+
+ode-jbi.messageMapper=org.apache.ode.jbi.msgmap.JbiWsdl11WrapperMapper
+ode-jbi.event.listeners=org.apache.ode.bpel.common.evt.DebugBpelEventListener
+debugeventlistener.dumpToStdOut=on
+
+Zip files in working directory again to new file ode-jbi.zip
+Directory structure must be same as in original.
+Copy this file to directory
+apache-servicemix-3.3/hotdeploy
+
+7. Building in Eclipse and command shell
+
+In Eclipse choose from menu "File" item "Import" and from there
+General->Maven Projects
+Import "services"-project with all subprojects.
+Build services with goal "install -e". All sub projects
+are also built. Sometimes maven build fails in Eclipse
+for unknown reason. Error message is related to copying of files.
+If this occurs, give in directory services command in shell:
+mvn install -e
+Then copy file
+services/sa/target/sa-0.0.1-SNAPSHOT.zip
+to directory
+apache-servicemix-3.3/hotdeploy
+
+When building maven-projects in Eclipse, choose from popup menu item
+"Run as" "Maven build..." and put option -e to goals for verbosity.
+
+8. Starting ServiceMix
+
+Start ServiceMix in directory apache-servicemix-3.3 with command
+bin/servicemix
+You can use jdk 5 or jdk 6 if you have compiled to java 5 format.
+
+9. Testing application manually
+
+In Eclipse choose from project cxfbc-su file
+src/main/resources/LoanService.wsdl
+from popup menu item Web Services->Test with Web Services Explorer.
+Choose method start. Add personId parameter. Press Go.
+Result should be loan data item.
+Call method retrieveCustomerData with parameters got from previous
+method.
+
+10. Drools-plugin for Eclipse
+
+Add upload site
+http://downloads.jboss.com/drools/updatesite3.3/
+to Eclipse and install Drools-plugin.
+
+11. Java Monitoring & Management Console
+
+Comment out in apache-servicemix/conf/jmx.xml JAAS authentication.
+Change in apache-servicemix/conf/log4j.xml level of org.apache.servicemix INFO to DEBUG.
+Try jconsole
+Give Connect Advanced JMX URL:
+service:jmx:rmi:///jndi/rmi://localhost:1099/jmxrmi
+Username and Password: smix, smix
+Look at MBeans
+org.apache.servicemix-ServiceMix-Endpoint
+

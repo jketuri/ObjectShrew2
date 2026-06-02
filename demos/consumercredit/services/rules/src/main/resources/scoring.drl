@@ -1,0 +1,177 @@
+#created on: Apr 26, 2009
+package org.consumercredit.rules
+
+#list any import classes here.
+import org.apache.commons.logging.Log;
+import org.apache.commons.logging.LogFactory;
+import org.apache.servicemix.drools.model.Exchange;
+import org.drools.FactHandle;
+import org.w3c.dom.Element;
+import org.w3c.dom.NodeList;
+import org.consumercredit.value.CreditScoreCustomerData;
+import org.consumercredit.value.CreditScore;
+
+#declare any global variables here
+global org.apache.servicemix.drools.model.JbiHelper jbi;
+global org.consumercredit.common.Helper helper;
+
+rule "init"
+    no-loop true
+    salience 100
+    when
+        me : Exchange(status == Exchange.ACTIVE, $in : in != null)
+        not CreditScoreCustomerData()
+        not CreditScore()
+    then
+        CreditScoreCustomerData customerData = (CreditScoreCustomerData)helper.getObject(CreditScoreCustomerData.class, helper.getChild($in.getContent(), 3)); 
+        customerData.setCreditScore(0);
+        insert(customerData);
+end
+
+rule "default report present"
+    no-loop true
+    salience 10
+	when
+        me : Exchange(status == Exchange.ACTIVE, $in : in != null)
+        $customerData : CreditScoreCustomerData(defaultReport == true, creditScore != null)
+        not CreditScore()
+	then
+        $customerData.setCreditScore($customerData.getCreditScore() - 7);
+        update($customerData);
+end
+
+rule "default report absent"
+    no-loop true
+    salience 10
+    when
+        me : Exchange(status == Exchange.ACTIVE, $in : in != null)
+        $customerData : CreditScoreCustomerData(defaultReport == false, creditScore != null)
+        not CreditScore()
+    then 
+        $customerData.setCreditScore($customerData.getCreditScore() + 4);
+        update($customerData);
+end
+
+rule "age 18-20"
+    no-loop true
+    salience 10
+    when
+        me : Exchange(status == Exchange.ACTIVE, $in : in != null)
+        $customerData : CreditScoreCustomerData(age >= 18 && age <= 20, creditScore != null)
+        not CreditScore()
+    then 
+        $customerData.setCreditScore($customerData.getCreditScore() - 5);
+        update($customerData);
+end
+
+rule "age 21-26"
+    no-loop true
+    salience 10
+    when
+        me : Exchange(status == Exchange.ACTIVE, $in : in != null)
+        $customerData : CreditScoreCustomerData(age >= 21 && age <= 26, creditScore != null)
+        not CreditScore()
+    then 
+        $customerData.setCreditScore($customerData.getCreditScore() - 2);
+        update($customerData);
+end
+
+rule "age 36-47"
+    no-loop true
+    salience 10
+    when
+        me : Exchange(status == Exchange.ACTIVE, $in : in != null)
+        $customerData : CreditScoreCustomerData(age >= 36 && age <= 47, creditScore != null)
+        not CreditScore()
+    then 
+        $customerData.setCreditScore($customerData.getCreditScore() + 1);
+        update($customerData);
+end
+
+rule "age 48-67"
+    no-loop true
+    salience 10
+    when
+        me : Exchange(status == Exchange.ACTIVE, $in : in != null)
+        $customerData : CreditScoreCustomerData(age >= 48 && age <= 67, creditScore != null)
+        not CreditScore()
+    then 
+        $customerData.setCreditScore($customerData.getCreditScore() + 2);
+        update($customerData);
+end
+
+rule "age 68-"
+    no-loop true
+    salience 10
+    when
+        me : Exchange(status == Exchange.ACTIVE, $in : in != null)
+        $customerData : CreditScoreCustomerData(age >= 68, creditScore != null)
+        not CreditScore()
+    then 
+        $customerData.setCreditScore($customerData.getCreditScore() + 3);
+        update($customerData);
+end
+
+rule "marital status"
+    no-loop true
+    salience 10
+    when
+        me : Exchange(status == Exchange.ACTIVE, $in : in != null)
+        $customerData : CreditScoreCustomerData(maritalStatus == "married" || maritalStatus == "registeredRelationship", creditScore != null)  
+        not CreditScore()
+    then 
+        $customerData.setCreditScore($customerData.getCreditScore() + 1);
+        update($customerData);
+end
+
+rule "rented flat and age 31-"
+    no-loop true
+    salience 10
+    when
+        me : Exchange(status == Exchange.ACTIVE, $in : in != null)
+        $customerData : CreditScoreCustomerData(formOfDwelling == "rentedFlat" && age > 30, creditScore != null)
+        not CreditScore()
+    then 
+        $customerData.setCreditScore($customerData.getCreditScore() - 2);
+        update($customerData);
+end
+
+rule "owned flat and age 31-"
+    no-loop true
+    salience 10
+    when
+        me : Exchange(status == Exchange.ACTIVE, $in : in != null)
+        $customerData : CreditScoreCustomerData(formOfDwelling == "ownedFlat" && age > 30, creditScore != null)
+        not CreditScore()
+    then 
+        $customerData.setCreditScore($customerData.getCreditScore() + 1);
+        update($customerData);
+end
+
+rule "owned flat and age -30"
+    no-loop true
+    salience 10
+    when
+        me : Exchange(status == Exchange.ACTIVE, $in : in != null)
+        $customerData : CreditScoreCustomerData(formOfDwelling == "ownedFlat" && age <= 30, creditScore != null)
+        not CreditScore()
+    then 
+        $customerData.setCreditScore($customerData.getCreditScore() + 2);
+        update($customerData);
+end
+
+rule "result"
+    no-loop true
+    salience 1
+    when
+        me : Exchange(status == Exchange.ACTIVE, $in : in != null)
+        $customerData : CreditScoreCustomerData($creditScore : creditScore != null)
+        not CreditScore()
+    then
+        insert(new CreditScore());
+        retract($customerData);
+        jbi.answer("<message xmlns=\"http://java.sun.com/xml/ns/jbi/wsdl-11-wrapper\" xmlns:msgns=\"http://org.consumercredit\" type=\"msgns:getCreditScoreResponse\" version=\"1.0\"><part>"
+            + "<getCreditScoreResponse xmlns=\"http://org.consumercredit\"><creditScore><score>"
+            + $creditScore
+            + "</score></creditScore></getCreditScoreResponse></part></message>");
+end

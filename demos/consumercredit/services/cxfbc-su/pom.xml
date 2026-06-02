@@ -1,0 +1,66 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+  <parent>
+    <artifactId>services</artifactId>
+    <groupId>org.consumercredit</groupId>
+    <version>0.0.1-SNAPSHOT</version>
+  </parent>
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>org.consumercredit</groupId>
+  <artifactId>cxfbc-su</artifactId>
+  <packaging>jbi-service-unit</packaging>
+  <name>cxfbc-su</name>
+  <version>0.0.1-SNAPSHOT</version>
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.servicemix.tooling</groupId>
+        <artifactId>jbi-maven-plugin</artifactId>
+        <extensions>true</extensions>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-antrun-plugin</artifactId>
+        <executions>
+          <execution>
+            <id>copy</id>
+            <phase>generate-resources</phase>
+            <inherited>false</inherited>
+            <goals>
+              <goal>run</goal>
+            </goals>
+            <configuration>
+              <tasks>
+                <copy
+                  file="${basedir}/../iface/target/classes/LoanService.wsdl"
+                  todir="${basedir}/src/main/resources" />
+                 <replace file="${basedir}/src/main/resources/LoanService.wsdl">
+                    <replacefilter token="&quot;http://localhost:9090/LoanServicePortPort&quot;" value="&quot;http://localhost:8080/loanService/&quot;"/>
+                 </replace>
+                 <copy
+                  file="${basedir}/../iface/target/classes/CustomerDataService.wsdl"
+                  todir="${basedir}/src/main/resources" />
+                 <replace file="${basedir}/src/main/resources/CustomerDataService.wsdl">
+                    <replacefilter token="&quot;http://localhost:9090/CustomerDataServicePortPort&quot;" value="&quot;http://localhost:8080/customerDataService/&quot;"/>
+                 </replace>
+                 <copy
+                  file="${basedir}/../iface/target/classes/CreditScoringService.wsdl"
+                  todir="${basedir}/src/main/resources" />
+                 <replace file="${basedir}/src/main/resources/CreditScoringService.wsdl">
+                    <replacefilter token="&quot;http://localhost:9090/CreditScoringServicePortPort&quot;" value="&quot;http://localhost:8080/creditScoringService/&quot;"/>
+                 </replace>
+              </tasks>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
+  <dependencies>
+    <dependency>
+      <groupId>org.apache.servicemix</groupId>
+      <artifactId>servicemix-cxf-bc</artifactId>
+      <version>2013.01</version>
+    </dependency>
+  </dependencies>
+</project>

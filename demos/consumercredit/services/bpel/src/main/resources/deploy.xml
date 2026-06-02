@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<deploy xmlns="http://www.apache.org/ode/schemas/dd/2007/03"
+  xmlns:laina="http://org.consumercredit">
+  <process name="laina:LoanProcess">
+    <active>true</active>
+    <process-events generate="all" />
+    <provide partnerLink="LoanProcessPartnerLink">
+      <service name="laina:LoanService" port="LoanServicePortPort" />
+    </provide>
+    <invoke partnerLink="CustomerDataPartnerLink">
+      <service name="laina:CustomerDataService" port="CustomerDataServicePort" />
+    </invoke>
+    <invoke partnerLink="CreditScoringPartnerLink">
+      <service name="laina:CreditScoringService" port="CreditScoringEndpoint" />
+    </invoke>
+  </process>
+</deploy>

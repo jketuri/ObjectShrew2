@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--
+    Licensed to the Apache Software Foundation (ASF) under one or more
+    contributor license agreements.  See the NOTICE file distributed with
+    this work for additional information regarding copyright ownership.
+    The ASF licenses this file to You under the Apache License, Version 2.0
+    (the "License"); you may not use this file except in compliance with
+    the License.  You may obtain a copy of the License at
+   
+    http://www.apache.org/licenses/LICENSE-2.0
+   
+    Unless required by applicable law or agreed to in writing, software
+    distributed under the License is distributed on an "AS IS" BASIS,
+    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+    See the License for the specific language governing permissions and
+    limitations under the License.
+-->
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:util="http://www.springframework.org/schema/util"
+       xmlns:jencks="http://jencks.org/2.0"
+       xmlns:sm="http://servicemix.apache.org/config/1.0"
+       xmlns:audit="http://servicemix.apache.org/audit/1.0"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans 
+                           http://www.springframework.org/schema/beans/spring-beans-2.0.xsd">
+  
+  <bean id="placeholderConfig" class="org.springframework.beans.factory.config.PropertyPlaceholderConfigurer">
+    <property name="location" value="classpath:servicemix-web-console.properties" />
+  </bean>
+  
+  <!-- JMX server -->
+  <sm:jmxServer id="server" locateExistingServerIfPossible="true" />
+  
+  <!-- the JBI container -->
+  <sm:container id="jbi" 
+                rootDir="./data/smx" 
+                MBeanServer="#server"
+                monitorInstallationDirectory="false"
+                monitorDeploymentDirectory="false"
+                createJmxConnector="false">
+    <sm:listeners>
+      <bean class="org.apache.servicemix.web.http.HttpComponentListener" />
+    </sm:listeners>
+                
+    <sm:services>
+      <sm:statistics statsInterval="10" dumpStats="true" />
+    </sm:services>
+
+  </sm:container>
+
+<!--
+  <audit:jdbcAuditor container="#jbi" autoStart="false">
+    <audit:dataSource> 
+      <bean class="org.apache.derby.jdbc.EmbeddedDataSource">
+        <property name="databaseName" value="servicemixDB"/>
+        <property name="createDatabase" value="create"/>
+      </bean>
+    </audit:dataSource> 
+  </audit:jdbcAuditor>
+-->
+
+  <audit:jdbcAuditor container="#jbi" autoStart="false">
+    <audit:dataSource> 
+      <bean class="org.apache.derby.jdbc.ClientDataSource40">
+        <property name="connectionAttributes" value="create=true"/>
+        <property name="databaseName" value="servicemixDB"/>
+        <property name="serverName" value="localhost"/>
+        <property name="portNumber" value="1527"/>
+      </bean>
+    </audit:dataSource> 
+  </audit:jdbcAuditor>
+
+  <sm:dotViewService container="#jbi" autoStart="true" />
+
+  <!-- Transaction manager -->
+  <jencks:transactionManager
+            id="transactionManager"
+            transactionLogDir="./data/txlog"
+            defaultTransactionTimeoutSeconds="600" />
+
+  <!-- Work manager -->
+  <jencks:workManager
+            id="workManager"
+            threadPoolSize="200"
+            transactionManager="#transactionManager" />
+
+  <!-- Bootstrap context for JCA -->
+  <jencks:bootstrapContext
+            id="bootstrapContext"
+            workManager="#workManager"
+            transactionManager="#transactionManager" />
+
+  <!-- Connection manager for JCA -->
+  <jencks:connectionTracker id="connectionTracker" geronimoTransactionManager="#transactionManager" />
+
+  <jencks:poolingSupport 
+            id="poolingSupport" />
+
+  <jencks:connectionManager
+            id="connectionManager"
+            containerManagedSecurity="false"
+            transaction="xa"
+            transactionManager="#transactionManager"
+            poolingSupport="#poolingSupport"
+            connectionTracker="#connectionTracker" />
+
+  <bean id="odeManagedConnectionFactory" class="org.jencks.tranql.DataSourceMCF">
+    <property name="driverName" value="org.apache.derby.jdbc.ClientDriver"/>
+        <property name="url" value="jdbc:derby://localhost:1527/ode"/>
+  </bean>
+
+  <bean id="odeDataSource" class="org.jencks.factory.ConnectionFactoryFactoryBean">
+    <property name="managedConnectionFactory" ref="odeManagedConnectionFactory"/>
+    <property name="connectionManager" ref="connectionManager"/>
+  </bean>
+
+  <bean id="odeDataSourceBinder" class="FI.realitymodeler.server.BinderBean">
+    <property name="name" value="jdbc/ode"/>
+    <property name="value" ref="odeDataSource"/>
+  </bean>
+
+</beans>

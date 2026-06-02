@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<!--
+/*
+ * Copyright 2011-2012 Joonas Keturi
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+-->
+<properties>
+
+  <entry key="Hospitality">Vieraanvaraisuus</entry>
+  <entry key="userID">Kanta-asiakkaan tunnus</entry>
+  <entry key="password">Kanta-asiakkaan salalause</entry>
+  <entry key="login">Kirjaudu</entry>
+  <entry key="Register for reservations">Rekisteröidy kanta-asiakkaaksi</entry>
+  <entry key="View reservations">Katsele varauksia</entry>
+  <entry key="overview">Vieraanvaraisuus tarjoaa majoitusta hamppareille</entry>
+  <entry key="ContactDetails">Yhteystiedot</entry>
+  <entry key="PatronContactDetails">Kanta-asiakkaan yhteystiedot</entry>
+  <entry key="name">Nimi</entry>
+  <entry key="street">Katuosoite</entry>
+  <entry key="postCode">Postinumero</entry>
+  <entry key="city">Kaupunki</entry>
+  <entry key="country">Maa</entry>
+  <entry key="English">Englanti</entry>
+  <entry key="Finnish">Suomi</entry>
+  <entry key="language">Kieli</entry>
+  <entry key="birthDate">Syntymäaika</entry>
+  <entry key="email">Sähköpostiosoite</entry>
+  <entry key="optionalFax">Fax-numero</entry>
+  <entry key="optionalPhone">Puhelinnumero</entry>
+  <entry key="optionalMobile">Matkapuhelinnumero</entry>
+  <entry key="register">Rekisteröidy</entry>
+  <entry key="update">Päivitä</entry>
+  <entry key="Look for accommodation">Etsi majoitusta</entry>
+  <entry key="yourUserIdentifier">Kanta-asiakastunnuksesi on &quot;{0}&quot; ja salalauseesi &quot;{1}&quot;</entry>
+  <entry key="Accommodation">Majoitus</entry>
+  <entry key="Accommodations">Majoitusvaihtoehdot</entry>
+  <entry key="Reservation">Varaus</entry>
+  <entry key="BookAccommodation">Buukkaa majoitus Vieraanvaraisuudesta</entry>
+  <entry key="BookingTool">Buukkaustyökalu: valitse majoitukset ja päivät kalenterista. Jatka sitten maksamiseen.</entry>
+  <entry key="book">Varaa</entry>
+  <entry key="cancel">Peruuta</entry>
+  <entry key="groupAccommodationSet">Majoitusvaihtoehdot</entry>
+  <entry key="selectFirst">Valitse ensin majoitukset ja päivät kalenterista</entry>
+  <entry key="Payment">Maksaminen</entry>
+  <entry key="accommodationReservationList">Varaukset</entry>
+  <entry key="accommodationReservationList.name">Majoitus</entry>
+  <entry key="accommodationReservationList.price">Hinta</entry>
+  <entry key="accommodationReservationList.number">Lukumäärä</entry>
+  <entry key="accommodationReservationList.totalPrice">Kokonaishinta</entry>
+  <entry key="paymentResult">Maksun tulos</entry>
+  <entry key="Payment made">Maksu suoritettu</entry>
+  <entry key="Payment canceled">Maksu peruttu</entry>
+  <entry key="Payment delayed">Maksu viivästynyt</entry>
+  <entry key="Payment had error">Maksu epäonnistui</entry>
+  <entry key="optionalReference">Maksuviite</entry>
+  <entry key="optionalAmount">Määrä</entry>
+  <entry key="optionalCurrency">Valuutta</entry>
+  <entry key="Links">Linkit</entry>
+  <entry key="link1">Linkki 1</entry>
+  <entry key="link2">Linkki 2</entry>
+  <entry key="link3">Linkki 3</entry>
+  <entry key="Feedback">Palaute</entry>
+  <entry key="FeedbackToAddress">Palaute osoitteeseen Poste Restante</entry>
+  <entry key="Welcome">Etusivu</entry>
+
+  <entry key="The Chamber">Kammari</entry>
+  <entry key="The Ventricle">Kammio</entry>
+  <entry key="The Dungeon">Tyrmä</entry>
+  <entry key="The Cavern">Luola</entry>
+  <entry key="The Panopticon">Panoptikon</entry>
+  <entry key="description_The Chamber">Poikien peräkammari</entry>
+  <entry key="description_The Ventricle">Neitsytkammio</entry>
+  <entry key="description_The Dungeon">Hirviötyrmä</entry>
+  <entry key="description_The Cavern">Luolamiesluola</entry>
+  <entry key="description_The Panopticon">Pyhimyspanoptikon</entry>
+
+</properties>

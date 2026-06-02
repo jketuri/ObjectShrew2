@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="Hospitality" default="jar" basedir=".">
+  <tstamp>
+    <format property="version" pattern="yyyy.MM.dd"/>
+  </tstamp>
+  <property environment="env"/>
+  <property name="name" value="hospitality"/>
+  <property name="src.dir" value="docroot/WEB-INF/src"/>
+  <property name="lib.dir" value="lib"/>
+  <property name="demos.lib.dir" value="../lib"/>
+  <property name="objectview.lib.dir" value="../../lib"/>
+  <property name="objectview.build.lib.dir" value="../../build/lib"/>
+  <property name="objectview.webapp.dir" value="../../webapp/objectview"/>
+  <property name="openerp.lib.dir" value="openerp/lib"/>
+  <property name="openerp.build.lib.dir" value="openerp/build/lib"/>
+  <property name="netpayment.lib.dir" value="netpayment/lib"/>
+  <property name="netpayment.build.lib.dir" value="netpayment/build/lib"/>
+  <property name="build.dir" value="build"/>
+  <property name="deploy.dir" value="deploy"/>
+  <property name="compile.lib.dir" value="compile/lib"/>
+  <property name="web.lib.dir" value="docroot/WEB-INF/lib"/>
+  <property name="vaadin.dir" value="../VAADIN"/>
+  <condition property="home" value="${env.HOME}" else="${env.USERPROFILE}">
+    <isset property="env.HOME" />
+  </condition>
+  <condition property="web.home" value="${env.WEB_HOME}" else="${home}/KeppiProxy/webapps">
+    <isset property="env.WEB_HOME" />
+  </condition>
+  <property name="jarfile" value="${build.dir}/lib/${name}.jar"/>
+  <property name="warfile" value="${deploy.dir}/${name}.war"/>
+  <path id="local.class.path">
+    <fileset dir="${lib.dir}">
+      <include name="*.jar"/>
+    </fileset>
+    <fileset dir="${compile.lib.dir}">
+      <include name="*.jar"/>
+    </fileset>
+    <fileset dir="${demos.lib.dir}">
+      <include name="*.jar"/>
+    </fileset>
+    <fileset dir="${objectview.lib.dir}">
+      <include name="*.jar"/>
+    </fileset>
+    <fileset dir="${objectview.build.lib.dir}">
+      <include name="*.jar"/>
+    </fileset>
+    <fileset dir="${openerp.lib.dir}">
+      <include name="*.jar"/>
+    </fileset>
+    <fileset dir="${openerp.build.lib.dir}">
+      <include name="*.jar"/>
+    </fileset>
+    <fileset dir="${netpayment.lib.dir}">
+      <include name="*.jar"/>
+    </fileset>
+    <fileset dir="${netpayment.build.lib.dir}">
+      <include name="*.jar"/>
+    </fileset>
+  </path>
+  <target name="clean">
+    <ant antfile="../../build.xml" target="clean" inheritAll="false" />
+    <ant antfile="openerp/build.xml" target="clean" inheritAll="false" />
+    <ant antfile="netpayment/build.xml" target="clean" inheritAll="false" />
+    <delete dir="${build.dir}"/>
+    <delete dir="${deploy.dir}"/>
+    <delete dir="${web.lib.dir}"/>
+    <delete dir="docroot/VAADIN"/>
+  </target>
+  <target name="prepare">
+    <mkdir dir="${build.dir}/classes"/>
+    <mkdir dir="${build.dir}/lib"/>
+    <mkdir dir="${deploy.dir}"/>
+    <mkdir dir="${lib.dir}"/>
+    <mkdir dir="${compile.lib.dir}"/>
+  </target>
+  <target name="prepare-docs" depends="prepare">
+    <mkdir dir="${build.dir}/docs/api"/>
+  </target>
+  <target name="classes" depends="prepare">
+    <ant antfile="openerp/build.xml" target="jar" inheritAll="false" />
+    <ant antfile="netpayment/build.xml" target="jar" inheritAll="false" />
+    <javac debug="on" deprecation="on" destdir="${build.dir}/classes" srcdir="${src.dir}" compiler="javac1.6" target="1.6" source="1.6" encoding="UTF-8" includeantruntime="false">
+      <classpath refid="local.class.path"/>
+      <compilerarg value="-Xlint"/>
+    </javac>
+  </target>
+  <target name="jar" depends="classes">
+    <ant antfile="../../build.xml" target="jar" inheritAll="false" />
+    <manifest file="MANIFEST.MF">
+      <attribute name="Vaadin-Package-Version" value="1"/>
+      <attribute name="Vaadin-License-Title" value="Apache License 2.0"/>
+      <attribute name="Implementation-Title" value="Hospitality"/>
+      <attribute name="Implementation-Vendor" value="Joonas Keturi"/>
+      <attribute name="Implementation-Version" value="${version}"/>
+    </manifest>
+    <jar jarfile="${jarfile}" manifest="MANIFEST.MF">
+      <fileset dir="${build.dir}/classes"/>
+      <fileset dir="${src.dir}">
+        <include name="**/*.properties"/>
+        <include name="**/*.xml"/>
+        <include name="**/*.xsd"/>
+        <include name="**/*.dtd"/>
+      </fileset>
+    </jar>
+  </target>
+  <target name="war" depends="jar">
+    <copy file="${jarfile}" todir="${web.lib.dir}"/>
+    <copy todir="${web.lib.dir}">
+      <fileset dir="${lib.dir}">
+        <include name="*.jar"/>
+      </fileset>
+      <fileset dir="${demos.lib.dir}">
+        <include name="*.jar"/>
+      </fileset>
+      <fileset dir="${objectview.lib.dir}">
+        <include name="*.jar"/>
+      </fileset>
+      <fileset dir="${objectview.build.lib.dir}">
+        <include name="*.jar"/>
+      </fileset>
+      <fileset dir="${openerp.lib.dir}">
+        <include name="*.jar"/>
+      </fileset>
+      <fileset dir="${openerp.build.lib.dir}">
+        <include name="*.jar"/>
+      </fileset>
+      <fileset dir="${netpayment.lib.dir}">
+        <include name="*.jar"/>
+      </fileset>
+      <fileset dir="${netpayment.build.lib.dir}">
+        <include name="*.jar"/>
+      </fileset>
+    </copy>
+    <copy todir="docroot/VAADIN">
+      <fileset dir="${vaadin.dir}"/>
+    </copy>
+    <jar jarfile="${warfile}">
+      <fileset dir="${objectview.webapp.dir}">
+        <exclude name="WEB-INF/web.xml"/>
+      </fileset>
+      <fileset dir="docroot"/>
+    </jar>
+  </target>
+  <target name="deploy" depends="war">
+    <copy file="${warfile}" todir="${web.home}"/>
+  </target>
+  <target name="docs" depends="prepare-docs">
+    <ant antfile="openerp/build.xml" target="docs" inheritAll="false" />
+    <ant antfile="netpayment/build.xml" target="docs" inheritAll="false" />
+    <javadoc sourcepath="${src.dir}"
+             classpathref="local.class.path"
+             destdir="${build.dir}/docs/api"/>
+  </target>
+  <target name="all" depends="war,docs"/>
+</project>

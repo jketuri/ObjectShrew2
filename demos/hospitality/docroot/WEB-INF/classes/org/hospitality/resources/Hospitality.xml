@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<!--
+/*
+ * Copyright 2011-2012 Joonas Keturi
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+-->
+<properties>
+
+  <entry key="Hospitality">Hospitality</entry>
+  <entry key="userID">Patron token</entry>
+  <entry key="password">Patron passphrase</entry>
+  <entry key="login">Login</entry>
+  <entry key="Register for reservations">Register for reservations</entry>
+  <entry key="View reservations">View reservations</entry>
+  <entry key="overview">Hospitality offers accommodation for hobos</entry>
+  <entry key="ContactDetails">Contact details</entry>
+  <entry key="PatronContactDetails">Contact details of patron</entry>
+  <entry key="name">Name</entry>
+  <entry key="street">Street</entry>
+  <entry key="postCode">Post code</entry>
+  <entry key="city">City</entry>
+  <entry key="country">Country</entry>
+  <entry key="language">Language</entry>
+  <entry key="birthDate">Birth date</entry>
+  <entry key="email">Email address</entry>
+  <entry key="optionalFax">Fax number</entry>
+  <entry key="optionalPhone">Phone number</entry>
+  <entry key="optionalMobile">Mobile number</entry>
+  <entry key="register">Register</entry>
+  <entry key="update">Update</entry>
+  <entry key="Look for accommodation">Look for accommodation</entry>
+  <entry key="yourUserIdentifier">Your patron token is &quot;{0}&quot; and passphrase is &quot;{1}&quot;</entry>
+  <entry key="Accommodation">Accommodation</entry>
+  <entry key="Accommodations">Accommodations</entry>
+  <entry key="Reservation">Reservation</entry>
+  <entry key="BookAccommodation">Book accommodation from Hospitality</entry>
+  <entry key="BookingTool">Tool for booking: select accommodations and calendar time. Proceed to payment.</entry>
+  <entry key="book">Book</entry>
+  <entry key="cancel">Cancel</entry>
+  <entry key="groupAccommodationSet">Accommodations</entry>
+  <entry key="selectFirst">Select first accommodations and dates from calendar</entry>
+  <entry key="Payment">Payment</entry>
+  <entry key="accommodationReservationList">Reservations</entry>
+  <entry key="accommodationReservationList.name">Accommodation</entry>
+  <entry key="accommodationReservationList.price">Price</entry>
+  <entry key="accommodationReservationList.number">Number</entry>
+  <entry key="accommodationReservationList.totalPrice">Total price</entry>
+  <entry key="paymentResult">Payment result</entry>
+  <entry key="optionalReference">Reference</entry>
+  <entry key="optionalAmount">Amount</entry>
+  <entry key="optionalCurrency">Currency</entry>
+  <entry key="Links">Links</entry>
+  <entry key="link1">Link 1</entry>
+  <entry key="link2">Link 2</entry>
+  <entry key="link3">Link 3</entry>
+  <entry key="Feedback">Feedback</entry>
+  <entry key="FeedbackToAddress">Feedback to address Poste Restante</entry>
+  <entry key="Welcome">Welcome</entry>
+
+  <entry key="description_The Chamber">The Chamber for Bachelors</entry>
+  <entry key="description_The Ventricle">The Ventricle for Virgins</entry>
+  <entry key="description_The Dungeon">The Dungeon for Daemons</entry>
+  <entry key="description_The Cavern">The Cavern for Cro Magnons</entry>
+  <entry key="description_The Panopticon">The Panopticon for Saints</entry>
+
+</properties>

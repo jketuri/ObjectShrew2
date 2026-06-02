@@ -1,0 +1,14 @@
+# .bashrc
+
+# User specific aliases and functions
+
+# Source global definitions
+if [ -f /etc/bashrc ]; then
+	. /etc/bashrc
+fi
+
+export JAVAHOME="$HOME/java"
+export ANT_HOME=$JAVAHOME/apache-ant-1.9.7
+export MAVEN_OPTS="-Xmx512M -XX:PermSize=256m"
+export MAVEN_HOME=$JAVAHOME/apache-maven-3.3.9
+export PATH=$ANT_HOME/bin:$MAVEN_HOME/bin:$PATH

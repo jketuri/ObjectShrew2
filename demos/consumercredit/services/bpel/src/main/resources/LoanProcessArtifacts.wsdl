@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://schemas.xmlsoap.org/wsdl/"
+    xmlns:plnk="http://docs.oasis-open.org/wsbpel/2.0/plnktype"
+    xmlns:tns="http://org.consumercreditArtifacts" xmlns:bpel="http://docs.oasis-open.org/wsbpel/2.0/process/executable"
+    xmlns:vprop="http://docs.oasis-open.org/wsbpel/2.0/varprop"
+    xmlns:wsdl="http://org.consumercredit" xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+    name="LoanProcessArtifacts" targetNamespace="http://org.consumercreditArtifacts">
+    <plnk:partnerLinkType name="LoanProcessPartnerLinkType">
+        <plnk:role name="LoanService" portType="wsdl:LoanServicePort" />
+    </plnk:partnerLinkType>
+    <plnk:partnerLinkType name="CustomerDataPartnerLinkType">
+        <plnk:role name="CustomerData" portType="wsdl:CustomerDataServicePort" />
+    </plnk:partnerLinkType>
+    <plnk:partnerLinkType name="CreditScoringPartnerLinkType">
+        <plnk:role name="CreditScoring" portType="wsdl:CreditScoringServicePort" />
+    </plnk:partnerLinkType>
+    <vprop:property name="customerId" type="xsd:string" />
+    <vprop:property name="loanId" type="xsd:string" />
+    <vprop:propertyAlias propertyName="tns:customerId"
+        messageType="wsdl:startResponse" part="parameters">
+        <vprop:query>wsdl:loanData/wsdl:customerId
+        </vprop:query>
+    </vprop:propertyAlias>
+    <vprop:propertyAlias propertyName="tns:loanId"
+        messageType="wsdl:startResponse" part="parameters">
+        <vprop:query>wsdl:loanData/wsdl:loanItem/wsdl:loanId</vprop:query>
+    </vprop:propertyAlias>
+    <vprop:propertyAlias propertyName="tns:customerId"
+        messageType="wsdl:retrieveCustomerData" part="parameters">
+        <vprop:query>wsdl:customerId</vprop:query>
+    </vprop:propertyAlias>
+    <vprop:propertyAlias propertyName="tns:loanId"
+        messageType="wsdl:retrieveCustomerData" part="parameters">
+        <vprop:query>wsdl:loanId</vprop:query>
+    </vprop:propertyAlias>
+    <vprop:propertyAlias propertyName="tns:customerId"
+        messageType="wsdl:complete" part="parameters">
+        <vprop:query>wsdl:customerId</vprop:query>
+    </vprop:propertyAlias>
+    <vprop:propertyAlias propertyName="tns:loanId"
+        messageType="wsdl:complete" part="parameters">
+        <vprop:query>wsdl:loanId</vprop:query>
+    </vprop:propertyAlias>
+</definitions>

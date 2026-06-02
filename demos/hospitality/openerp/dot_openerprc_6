@@ -1,0 +1,50 @@
+[printer]
+path = none
+softpath_html = none
+preview = True
+softpath = none
+
+[logging]
+output = stdout
+level = INFO
+
+[help]
+index = http://doc.openerp.com/
+context = http://doc.openerp.com/index.php?model=%(model)s&lang=%(lang)s
+
+[form]
+autosave = False
+toolbar = True
+
+[support]
+recipient = support@openerp.com
+support_id = 
+
+[tip]
+position = 0
+autostart = False
+
+[client]
+lang = False
+default_path = /Users/a
+filetype = {}
+theme = Clearlooks
+toolbar = both
+timeout = 300
+form_tab_orientation = 0
+form_tab = top
+
+[survey]
+position = 0
+
+[path]
+pixmaps = /usr/bin/../../System/Library/Frameworks/Python.framework/Versions/2.6/share/pixmaps/openerp-client
+share = /usr/bin/../../System/Library/Frameworks/Python.framework/Versions/2.6/share/openerp-client
+
+[login]
+db = terp
+login = demo
+protocol = socket://
+port = 8070
+server = localhost
+

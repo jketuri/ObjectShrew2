@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<!--
+/*
+ * Copyright 2011-2016 Joonas Keturi
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+-->
+<properties>
+
+  <entry key="formWorkTypeList">Available work types</entry>
+  <entry key="formWorkTypeList.formWorkTypeList">List of work types</entry>
+  <entry key="WorkType">Work type</entry>
+  <entry key="WorkTypes">Work types</entry>
+  <entry key="VolunteerMain">Volunteer</entry>
+  <entry key="date">Date</entry>
+  <entry key="groupWorkType">Work types</entry>
+  <entry key="hour">Hour</entry>
+  <entry key="userName">User name</entry>
+  <entry key="volatilePassword">Password</entry>
+  <entry key="volunteerSearch">Login</entry>
+  <entry key="logout">Logout</entry>
+  <entry key="volatileLogout">Logout</entry>
+  <entry key="name">Name</entry>
+  <entry key="email">Email address</entry>
+  <entry key="mobile">Mobile number</entry>
+  <entry key="reserveName">Name of reserve</entry>
+  <entry key="reserveEmail">Email address of reserve</entry>
+  <entry key="reserveMobile">Mobile number of reserve</entry>
+  <entry key="formOptionalVolatileUserName">Your username</entry>
+  <entry key="formOptionalVolatilePasswordtext">Your password</entry>
+  <entry key="updateStore">Update</entry>
+  <entry key="registerStore">Register</entry>
+  <entry key="groupWorkTypeSet">Work types</entry>
+  <entry key="workType">Work type</entry>
+  <entry key="reserveStore">Reserve</entry>
+  <entry key="reserveRemove">Remove</entry>
+  <entry key="workReservationList">Work reservations</entry>
+  <entry key="workReservationList.workTypeName">Work type</entry>
+  <entry key="workReservationList.userName">Username</entry>
+  <entry key="workReservationList.state">State</entry>
+  <entry key="workReservationList.volatileDate">Date</entry>
+  <entry key="registrationList">Registrations</entry>
+  <entry key="registrationList.name">Name</entry>
+  <entry key="registrationList.email">Email</entry>
+  <entry key="registrationList.mobile">Mobile</entry>
+  <entry key="registrationList.reserveName">Reserve name</entry>
+  <entry key="registrationList.reserveEmail">Reserve email</entry>
+  <entry key="registrationList.reserveMobile">Reserve mobile</entry>
+
+</properties>

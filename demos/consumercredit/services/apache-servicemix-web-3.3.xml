@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+-->
+<Context crossContext="true">
+
+	<Resource name="jdbc/ode" auth="Container"
+            type="javax.sql.DataSource"
+            driverClassName="org.apache.derby.jdbc.ClientDataSource40"
+            url="jdbc:derby://localhost:1527/ode;create=true"
+            maxActive="100" maxIdle="30" maxWait="10000"/> 
+
+</Context>

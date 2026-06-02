@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns:cxfbc="http://servicemix.apache.org/cxfbc/1.0"
+    xmlns:laina="http://org.consumercredit">
+    <cxfbc:consumer wsdl="classpath:LoanService.wsdl"
+        service="consumercredit:LoanService" endpoint="LoanServicePortPort"
+        targetEndpoint="LoanServicePortPort" targetService="consumercredit:LoanService"
+        targetInterface="consumercredit:LoanServicePort"
+        useJBIWrapper="true">
+        <cxfbc:inInterceptors>
+            <bean class="org.apache.cxf.interceptor.LoggingInInterceptor" />
+        </cxfbc:inInterceptors>
+        <cxfbc:outInterceptors>
+            <bean class="org.apache.cxf.interceptor.LoggingOutInterceptor" />
+        </cxfbc:outInterceptors>
+    </cxfbc:consumer>
+    <cxfbc:consumer wsdl="classpath:CustomerDataService.wsdl"
+        service="consumercredit:CustomerDataService" endpoint="CustomerDataServicePortPort"
+        targetEndpoint="CustomerDataServiceBeanPort" targetService="consumercredit:CustomerDataService"
+        targetInterface="consumercredit:CustomerDataServicePort"
+        useJBIWrapper="true">
+        <cxfbc:inInterceptors>
+            <bean class="org.apache.cxf.interceptor.LoggingInInterceptor" />
+        </cxfbc:inInterceptors>
+        <cxfbc:outInterceptors>
+            <bean class="org.apache.cxf.interceptor.LoggingOutInterceptor" />
+        </cxfbc:outInterceptors>
+    </cxfbc:consumer>
+    <cxfbc:provider wsdl="classpath:CustomerDataService.wsdl"
+        service="consumercredit:CustomerDataService" endpoint="CustomerDataServicePort"
+        interfaceName="CustomerDataServicePort"
+        locationURI="http://localhost:8080/customerDataService/"
+        useJBIWrapper="true">
+        <cxfbc:inInterceptors>
+            <bean class="org.apache.cxf.interceptor.LoggingInInterceptor" />
+        </cxfbc:inInterceptors>
+        <cxfbc:outInterceptors>
+            <bean class="org.apache.cxf.interceptor.LoggingOutInterceptor" />
+        </cxfbc:outInterceptors>
+    </cxfbc:provider>
+</beans>

@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns:cxfse="http://servicemix.apache.org/cxfse/1.0"
+    xmlns:laina="http://org.consumercredit">
+    <bean id="jndiTemplateLocal" class="org.springframework.jndi.JndiTemplate">
+        <property name="environment">
+            <props>
+                <prop key="java.naming.factory.initial">
+                    org.apache.openejb.client.LocalInitialContextFactory 
+                </prop>
+            </props>
+        </property>
+    </bean>
+    <bean id="customerDataServiceLocal"
+        class="org.springframework.ejb.access.LocalStatelessSessionProxyFactoryBean">
+        <property name="jndiName" value="ejb/CustomerDataService" />
+        <property name="businessInterface"
+            value="org.consumercredit.ejb.CustomerDataService" />
+        <property name="cacheHome" value="true" />
+        <property name="lookupHomeOnStartup" value="false" />
+        <property name="resourceRef" value="false" />
+        <property name="jndiTemplate" ref="jndiTemplateLocal" />
+    </bean>
+    <bean id="jndiTemplateRemote" class="org.springframework.jndi.JndiTemplate">
+        <property name="environment">
+            <props>
+                <prop key="java.naming.factory.initial">
+                    org.apache.openejb.client.RemoteInitialContextFactory 
+                </prop>
+                <prop key="java.naming.provider.url"> ejbd://localhost:4201 </prop>
+            </props>
+        </property>
+    </bean>
+    <bean id="customerDataServiceRemote"
+        class="org.springframework.ejb.access.SimpleRemoteStatelessSessionProxyFactoryBean">
+        <property name="jndiName" value="ejb/CustomerDataService" />
+        <property name="businessInterface"
+            value="org.consumercredit.ejb.CustomerDataService" />
+        <property name="refreshHomeOnConnectFailure" value="true" />
+        <property name="lookupHomeOnStartup" value="false" />
+        <property name="resourceRef" value="false" />
+        <property name="jndiTemplate" ref="jndiTemplateRemote" />
+    </bean>
+    <bean id="customerDataServiceBean" class="org.consumercredit.impl.CustomerDataServiceBean">
+    </bean>
+    <cxfse:endpoint service="laina:CustomerDataService" useJBIWrapper="true">
+        <cxfse:inInterceptors>
+            <bean class="org.apache.cxf.interceptor.LoggingInInterceptor" />
+        </cxfse:inInterceptors>
+        <cxfse:outInterceptors>
+            <bean class="org.apache.cxf.interceptor.LoggingOutInterceptor" />
+        </cxfse:outInterceptors>
+        <cxfse:pojo>
+            <bean id="CustomerDataServiceImpl"
+                class="org.consumercredit.impl.CustomerDataServiceBean">
+                <!--
+                    <property name="customerDataService"
+                    ref="customerDataServiceLocal" />
+                -->
+            </bean>
+        </cxfse:pojo>
+    </cxfse:endpoint>
+</beans>

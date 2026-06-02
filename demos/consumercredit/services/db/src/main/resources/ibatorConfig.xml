@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE ibatorConfiguration
+  PUBLIC "-//Apache Software Foundation//DTD Apache iBATIS Ibator Configuration 1.0//EN"
+  "http://ibatis.apache.org/dtd/ibator-config_1_0.dtd">
+
+<ibatorConfiguration>
+    <classPathEntry location="${basedir}/../lib/derby.jar" />
+
+    <ibatorContext id="DB2Tables" targetRuntime="Ibatis2Java5">
+        <jdbcConnection driverClass="org.apache.derby.jdbc.EmbeddedDriver"
+            connectionURL="${jdbc_url}">
+        </jdbcConnection>
+
+        <javaTypeResolver>
+            <property name="forceBigDecimals" value="false" />
+        </javaTypeResolver>
+
+        <javaModelGenerator targetPackage="org.consumercredit.db.model"
+            targetProject="${basedir}/src/main/java">
+            <property name="enableSubPackages" value="false" />
+            <property name="trimStrings" value="true" />
+        </javaModelGenerator>
+
+        <sqlMapGenerator targetPackage="org.consumercredit.db.xml"
+            targetProject="${basedir}/src/main/java">
+            <property name="enableSubPackages" value="false" />
+        </sqlMapGenerator>
+
+        <daoGenerator type="SPRING" targetPackage="org.consumercredit.db.dao"
+            targetProject="${basedir}/src/main/java">
+            <property name="enableSubPackages" value="false" />
+        </daoGenerator>
+
+        <table tableName="customer">
+            <property name="useActualColumnNames" value="false" />
+            <generatedKey column="id" sqlStatement="Derby"
+                identity="true" />
+        </table>
+
+    </ibatorContext>
+</ibatorConfiguration>

@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app
+    id="WebApp_ID" version="2.4"
+    xmlns="http://java.sun.com/xml/ns/j2ee" 
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+    xsi:schemaLocation="http://java.sun.com/xml/ns/j2ee
+                        http://java.sun.com/xml/ns/j2ee/web-app_2_4.xsd">
+  <servlet>
+    <servlet-name>vaadin</servlet-name>
+    <servlet-class>com.vaadin.server.VaadinServlet</servlet-class>
+    <init-param>
+      <param-name>UI</param-name>
+      <param-value>org.volunteer.VolunteerObjectView</param-value>
+    </init-param>
+    <init-param>
+      <param-name>widgetset</param-name>
+      <param-value>com.vaadin.v7.Vaadin7WidgetSet</param-value>
+    </init-param>
+<!--
+    <init-param>
+      <param-name>org.volunteer.VolunteerObjectView.dataDirectory</param-name>
+      <param-value>/home/dotcloud/data</param-value>
+    </init-param>
+-->
+    <init-param>
+      <param-name>org.volunteer.VolunteerObjectView.mainUserName</param-name>
+      <param-value>commander</param-value>
+    </init-param>
+    <init-param>
+      <param-name>org.volunteer.VolunteerObjectView.mainUserPassword</param-name>
+      <param-value>NCKDO#5kceK</param-value>
+    </init-param>
+    <init-param>
+      <param-name>org.volunteer.VolunteerObjectView.mainUserParameter</param-name>
+      <param-value>staffOnly</param-value>
+    </init-param>
+    <init-param>
+      <param-name>org.volunteer.VolunteerObjectView.mainUserParameterValue</param-name>
+      <param-value>iAmStaff</param-value>
+    </init-param>
+    <init-param>
+      <param-name>org.volunteer.VolunteerObjectView.workTypes</param-name>
+      <param-value><![CDATA[
+<workTypes>
+  <workType>
+    <name>Dish washing</name>
+    <description>Washing dishes in the kitchen</description>
+  </workType>
+  <workType>
+    <name>Potato peeling</name>
+    <description>Peeling of potatoes in the porch</description>
+  </workType>
+  <workType>
+    <name>Toilet cleaning</name>
+    <description>Cleaning of toilets with toothbrush</description>
+  </workType>
+  <workType>
+    <name>Closet assistance</name>
+    <description>Giving a helping hand in the closet activities</description>
+  </workType>
+  <workType>
+    <name>Hiking guide</name>
+    <description>Guiding when taking a hike</description>
+  </workType>
+</workTypes>
+      ]]></param-value>
+    </init-param>
+	<init-param>
+	  <description>Application widgetset</description>
+	  <param-name>widgetset</param-name>
+	  <param-value>org.vaadin.risto.stylecalendar.widgetset.StyleCalendarWidgetset</param-value>
+	</init-param>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>vaadin</servlet-name>
+    <url-pattern>/*</url-pattern>
+  </servlet-mapping>
+  <servlet-mapping>
+    <servlet-name>vaadin</servlet-name>
+    <url-pattern>/VAADIN/*</url-pattern>
+  </servlet-mapping>
+  <session-config>
+    <session-timeout>30</session-timeout>
+  </session-config>
+  <!--
+      <context-param>
+        <param-name>productionMode</param-name>
+        <param-value>true</param-value>
+        <description>Vaadin production mode</description>
+      </context-param>
+      -->
+</web-app>

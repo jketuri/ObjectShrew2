@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="volunteer-portlet" basedir="." default="deploy">
+	<property file="build.properties" />
+	<import file="../../../build-common-portlet.xml" />
+    <target name="merge" depends="build-common-plugin.merge">
+        <copy todir="docroot/WEB-INF/lib">
+          <fileset dir="../../../objectview/lib">
+            <include name="*.jar"/>
+          </fileset>
+          <fileset dir="../../../objectview/build/lib">
+            <include name="*.jar"/>
+          </fileset>
+        </copy>
+    </target>
+    <target name="clean" depends="build-common-plugin.merge">
+      <delete dir="docroot/WEB-INF/classes"/>
+      <delete>
+        <fileset dir="docroot/WEB-INF/lib">
+          <include name="bcel-5.2.jar"/>
+          <include name="objectview.jar"/>
+          <include name="vaadin-6.4.4.jar"/>
+          <include name="commons-codec-1.3.jar"/>
+          <include name="commons-httpclient-3.1.jar"/>
+          <include name="commons-logging-1.1.jar"/>
+        </fileset>
+      </delete>
+    </target>
+    <target name="deploy-war" depends="compile,deploy">
+      <echo message="${project.dir}/dist/${plugin.name}-${lp.version}.${plugin.version}.war to ${web.home}/volunteer.war"/>
+      <copy file="${project.dir}/dist/${plugin.name}-${lp.version}.${plugin.version}.war" tofile="${web.home}/volunteer.war"/>
+    </target>
+</project>
