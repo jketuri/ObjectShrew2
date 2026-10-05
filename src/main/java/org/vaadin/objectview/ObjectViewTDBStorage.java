@@ -191,8 +191,8 @@ public class ObjectViewTDBStorage implements ObjectViewStorage<Property> {
                     if (op != null && pattern != null) {
                         ops.add(op);
                         final Triple triple
-                            = new Triple(var != null ? var[0] : resource.asNode(),
-                                         ((Property)fieldInfo.property).asNode(), var1[0]);
+                            = Triple.create(var != null ? var[0] : resource.asNode(),
+                                            ((Property)fieldInfo.property).asNode(), var1[0]);
                         pattern.add(triple);
                     }
                     continue;
@@ -201,8 +201,8 @@ public class ObjectViewTDBStorage implements ObjectViewStorage<Property> {
             }
             if (rdfNode != null) {
                 if (pattern != null) {
-                    final Triple triple = new Triple(var != null ? var[0] : resource.asNode(),
-                                                     ((Property)fieldInfo.property).asNode(), rdfNode.asNode());
+                    final Triple triple = Triple.create(var != null ? var[0] : resource.asNode(),
+                                                        ((Property)fieldInfo.property).asNode(), rdfNode.asNode());
                     pattern.add(triple);
                 }
                 final Statement statement = model.createStatement(resource, (Property)fieldInfo.property, rdfNode);
@@ -243,10 +243,10 @@ public class ObjectViewTDBStorage implements ObjectViewStorage<Property> {
                 if (!found) {
                     if (pattern != null) {
                         final Triple triple
-                            = new Triple(var != null ? var[0]
-                                         : resource.asNode(),
-                                         classProperty.asNode(),
-                                         model.createTypedLiteral(objectClass.getName()).asNode());
+                            = Triple.create(var != null ? var[0]
+                                            : resource.asNode(),
+                                            classProperty.asNode(),
+                                            model.createTypedLiteral(objectClass.getName()).asNode());
                         pattern.add(triple);
                     }
                     final Statement statement
